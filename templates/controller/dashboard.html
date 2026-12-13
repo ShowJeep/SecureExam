@@ -1,0 +1,313 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .inbox-header {
+        margin-bottom: 24px;
+    }
+
+    .inbox-eyebrow {
+        color: #2563eb;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        margin-bottom: 8px;
+    }
+
+    .inbox-header h1 {
+        color: #0f172a;
+        font-size: 28px;
+        font-weight: 750;
+        margin-bottom: 6px;
+    }
+
+    .inbox-description {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .inbox-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        overflow: hidden;
+    }
+
+    .inbox-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .inbox-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        padding: 15px 18px;
+        border-bottom: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+
+    .inbox-table td {
+        color: #334155;
+        font-size: 13px;
+        padding: 16px 18px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .inbox-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .inbox-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .paper-title {
+        color: #0f172a;
+        font-weight: 650;
+    }
+
+    .teacher-name {
+        color: #475569;
+        font-weight: 500;
+    }
+
+    .received-date {
+        color: #64748b;
+        white-space: nowrap;
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-verified {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .status-tampered {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .status-pending {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .open-paper-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 13px;
+        background: #2563eb;
+        color: #ffffff;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 650;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 0.2s ease;
+    }
+
+    .open-paper-btn:hover {
+        background: #1d4ed8;
+        color: #ffffff;
+    }
+
+    .empty-inbox {
+        text-align: center;
+        padding: 38px 20px !important;
+        color: #94a3b8 !important;
+    }
+
+    .key-panel {
+        margin-top: 20px;
+        padding: 22px;
+    }
+
+    .key-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .key-icon {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 9px;
+        font-size: 17px;
+    }
+
+    .key-heading h5 {
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .key-value {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 12px;
+    }
+
+    .key-label {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .key-data {
+        color: #334155;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .key-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .key-meta span {
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    @media (max-width: 768px) {
+        .inbox-header h1 {
+            font-size: 23px;
+        }
+
+        .inbox-panel {
+            overflow-x: auto;
+        }
+
+        .inbox-table {
+            min-width: 680px;
+        }
+
+        .key-panel {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="inbox-header">
+    <div class="inbox-eyebrow">EXAM CONTROLLER</div>
+    <h1>Paper Inbox</h1>
+    <p class="inbox-description">
+        Only papers assigned to your account are shown.
+    </p>
+</div>
+
+<div class="inbox-panel">
+    <table class="inbox-table">
+        <thead>
+            <tr>
+                <th>Paper Title</th>
+                <th>Teacher</th>
+                <th>Received</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in papers %}
+            <tr>
+                <td>
+                    <span class="paper-title">{{ p.title }}</span>
+                </td>
+
+                <td>
+                    <span class="teacher-name">
+                        {{ p.teacher.profile.full_name }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="received-date">
+                        {{ p.created_at|date:"M d, Y H:i" }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="status-badge {% if p.status == 'VERIFIED' %}status-verified{% elif p.status == 'TAMPERED' %}status-tampered{% else %}status-pending{% endif %}">
+                        {{ p.get_status_display }}
+                    </span>
+                </td>
+
+                <td>
+                    <a class="open-paper-btn"
+                       href="{% url 'verify_paper' p.id %}">
+                        Open Paper →
+                    </a>
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="5" class="empty-inbox">
+                    Your inbox is empty.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="inbox-panel key-panel">
+    <div class="key-heading">
+        <div class="key-icon">🔑</div>
+        <h5>Your RSA Public Key</h5>
+    </div>
+
+    <div class="key-value">
+        <span class="key-label">Public Modulus (n)</span>
+        <p class="key-data">n={{ keys.public_n|truncatechars:180 }}</p>
+    </div>
+
+    <div class="key-meta">
+        <span>Exponent: {{ keys.public_e }}</span>
+        <span>{{ keys.key_size }} bits</span>
+        <span>{{ keys.key_type }}</span>
+    </div>
+</div>
+
+{% endblock %}

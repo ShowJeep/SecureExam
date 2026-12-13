@@ -1,0 +1,239 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .verification-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 28px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .verification-eyebrow {
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+    }
+
+    .verification-title {
+        color: #0f172a;
+        font-size: 25px;
+        font-weight: 750;
+        margin-bottom: 22px;
+        overflow-wrap: anywhere;
+    }
+
+    .result-banner {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px;
+        border-radius: 10px;
+        margin-bottom: 22px;
+    }
+
+    .result-banner i {
+        font-size: 22px;
+        margin-top: 1px;
+    }
+
+    .result-banner strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .result-banner p {
+        font-size: 13px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .result-success {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #166534;
+    }
+
+    .result-danger {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+    }
+
+    .checks-heading {
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 700;
+        margin: 26px 0 12px;
+    }
+
+    .check-list {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .check-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 17px;
+        background: #ffffff;
+        border-bottom: 1px solid #f1f5f9;
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .check-item:last-child {
+        border-bottom: none;
+    }
+
+    .check-name {
+        font-weight: 550;
+    }
+
+    .check-value {
+        font-weight: 700;
+        text-align: right;
+    }
+
+    .verification-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+    }
+
+    .verification-actions .btn {
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    @media (max-width: 576px) {
+        .verification-panel {
+            padding: 19px;
+        }
+
+        .verification-title {
+            font-size: 21px;
+        }
+
+        .check-item {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .check-value {
+            text-align: left;
+        }
+    }
+</style>
+
+<div class="verification-panel">
+
+    <div class="verification-eyebrow">
+        VERIFICATION RESULT
+    </div>
+
+    <h1 class="verification-title">
+        {{ paper.title }}
+    </h1>
+
+    {% if status == 'VERIFIED' %}
+
+    <div class="result-banner result-success">
+        <i class="bi bi-shield-check"></i>
+        <div>
+            <strong>VERIFIED</strong>
+            <p>
+                Authenticity and integrity checks passed.
+                The paper is safe to download.
+            </p>
+        </div>
+    </div>
+
+    <form method="post"
+          action="{% url 'download_verified' paper.id %}"
+          class="d-inline">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-download me-2"></i>
+            Download Verified Paper
+        </button>
+    </form>
+
+    {% else %}
+
+    <div class="result-banner result-danger">
+        <i class="bi bi-exclamation-triangle"></i>
+        <div>
+            <strong>TAMPERED</strong>
+            <p>
+                The paper failed verification.
+                Plaintext is withheld for security.
+            </p>
+        </div>
+    </div>
+
+    {% endif %}
+
+    <h5 class="checks-heading">
+        Security Verification Checks
+    </h5>
+
+    <div class="check-list">
+
+        <div class="check-item">
+            <span class="check-name">
+                <i class="bi bi-lock me-2"></i>
+                AES-GCM Authenticated Decryption
+            </span>
+            <span class="check-value">
+                {{ aes_ok|yesno:"Passed,Failed" }}
+            </span>
+        </div>
+
+        <div class="check-item">
+            <span class="check-name">
+                <i class="bi bi-fingerprint me-2"></i>
+                SHA-256 Integrity Match
+            </span>
+            <span class="check-value">
+                {{ hash_ok|yesno:"Passed,Failed" }}
+            </span>
+        </div>
+
+        <div class="check-item">
+            <span class="check-name">
+                <i class="bi bi-patch-check me-2"></i>
+                ElGamal Digital Signature
+            </span>
+            <span class="check-value">
+                {{ sig_ok|yesno:"Valid,Invalid" }}
+            </span>
+        </div>
+
+    </div>
+
+    <div class="verification-actions">
+        <a class="btn btn-outline-secondary"
+           href="{% url 'controller_dashboard' %}">
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Inbox
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

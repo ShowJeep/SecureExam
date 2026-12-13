@@ -1,0 +1,386 @@
+
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Page Header -->
+<div style="margin-bottom: 26px;">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    ">
+        <span style="font-size: 25px;">&#128274;</span>
+        <h2 style="
+            margin: 0;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -0.7px;
+        ">
+            Intercepted Messages
+        </h2>
+    </div>
+
+    <p style="
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    ">
+        Monitor intercepted examination papers and simulate cryptographic attacks.
+    </p>
+
+</div>
+
+<!-- Information Notice -->
+<div style="
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+">
+
+    <span style="font-size: 19px;">&#9432;</span>
+
+    <div>
+        <strong style="font-size: 14px; color: #1e40af;">
+            Attacker View
+        </strong>
+
+        <p style="
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: #1e40af;
+            line-height: 1.6;
+        ">
+            The Attacker sees only encrypted values and the public key (n, e).
+            Original examination content remains encrypted.
+        </p>
+    </div>
+
+</div>
+
+<!-- Intercepted Messages -->
+<div class="card">
+
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    ">
+
+        <h3 style="margin: 0;">
+            Captured Papers
+        </h3>
+
+        <span style="
+            padding: 5px 10px;
+            background: #f1f5f9;
+            color: #475569;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        ">
+            Intercepted Data
+        </span>
+
+    </div>
+
+    {% for m in messages %}
+
+    <div style="
+        padding: 20px 0;
+        border-top: 1px solid #e2e8f0;
+    ">
+
+        <form method="post">
+
+            <input
+                type="hidden"
+                name="paper_id"
+                value="{{ m.id }}"
+            >
+
+            <!-- Paper Information -->
+            <div style="
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin-bottom: 18px;
+            ">
+
+                <div>
+                    <h4 style="
+                        margin: 0 0 5px;
+                        font-size: 16px;
+                        font-weight: 700;
+                        word-break: break-word;
+                    ">
+                        {{ m.filename }}
+                    </h4>
+
+                    <p style="
+                        margin: 0;
+                        color: #64748b;
+                        font-size: 13px;
+                    ">
+                        Controller: <strong>{{ m.controller }}</strong>
+                    </p>
+                </div>
+
+                <span style="
+                    padding: 5px 10px;
+                    background: #fef2f2;
+                    color: #dc2626;
+                    border-radius: 6px;
+                    font-size: 11px;
+                    font-weight: 700;
+                    white-space: nowrap;
+                ">
+                    ENCRYPTED
+                </span>
+
+            </div>
+
+            <!-- Encrypted Data -->
+            <div style="
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 9px;
+                padding: 15px;
+                margin-bottom: 18px;
+            ">
+
+                <div style="margin-bottom: 14px;">
+
+                    <label style="
+                        margin: 0 0 6px;
+                        font-size: 12px;
+                        color: #64748b;
+                        text-transform: uppercase;
+                        letter-spacing: 0.4px;
+                    ">
+                        Encrypted Paper
+                    </label>
+
+                    <div style="
+                        padding: 10px;
+                        background: white;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 6px;
+                        font-family: monospace;
+                        font-size: 12px;
+                        overflow-wrap: anywhere;
+                        color: #334155;
+                    ">
+                        {{ m.enc_paper }}
+                    </div>
+
+                </div>
+
+                <div style="margin-bottom: 14px;">
+
+                    <label style="
+                        margin: 0 0 6px;
+                        font-size: 12px;
+                        color: #64748b;
+                        text-transform: uppercase;
+                        letter-spacing: 0.4px;
+                    ">
+                        Encrypted AES Key
+                    </label>
+
+                    <div style="
+                        padding: 10px;
+                        background: white;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 6px;
+                        font-family: monospace;
+                        font-size: 12px;
+                        overflow-wrap: anywhere;
+                        color: #334155;
+                    ">
+                        {{ m.enc_key }}
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <label style="
+                        margin: 0 0 6px;
+                        font-size: 12px;
+                        color: #64748b;
+                        text-transform: uppercase;
+                        letter-spacing: 0.4px;
+                    ">
+                        Public Key Information
+                    </label>
+
+                    <div style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                    ">
+
+                        <span style="
+                            padding: 7px 10px;
+                            background: white;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 6px;
+                            font-size: 12px;
+                            color: #334155;
+                        ">
+                            Key Size: <strong>{{ m.bits }} bits</strong>
+                        </span>
+
+                        <span style="
+                            padding: 7px 10px;
+                            background: white;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 6px;
+                            font-size: 12px;
+                            color: #334155;
+                        ">
+                            Public Exponent: <strong>{{ m.e }}</strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Attack Configuration -->
+            <div style="
+                display: flex;
+                align-items: flex-end;
+                gap: 14px;
+                flex-wrap: wrap;
+            ">
+
+                <div style="flex: 1; min-width: 130px;">
+
+                    <label for="time_limit_{{ m.id }}">
+                        Time Limit (seconds)
+                    </label>
+
+                    <input
+                        id="time_limit_{{ m.id }}"
+                        name="time_limit"
+                        type="number"
+                        value="60"
+                        min="1"
+                        style="margin-top: 6px;"
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    style="
+                        margin-top: 0;
+                        padding: 11px 20px;
+                        background: #dc2626;
+                        white-space: nowrap;
+                    "
+                >
+                    &#9889; Try to Break
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div style="
+        padding: 40px 15px;
+        text-align: center;
+        border-top: 1px solid #e2e8f0;
+    ">
+
+        <div style="font-size: 36px; margin-bottom: 12px;">
+            &#128269;
+        </div>
+
+        <h3 style="margin: 0 0 6px; font-size: 17px;">
+            Nothing Intercepted Yet
+        </h3>
+
+        <p style="
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        ">
+            Intercepted examination papers will appear here.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Attack Result -->
+{% if result %}
+
+<div class="card" style="
+    border-left: 4px solid {% if result in ['Verified', 'Secure'] %}#059669{% else %}#dc2626{% endif %};
+">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    ">
+
+        <div style="
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            font-size: 20px;
+        ">
+            &#128203;
+        </div>
+
+        <div>
+            <p style="
+                margin: 0 0 4px;
+                color: #64748b;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+            ">
+                Attack Result
+            </p>
+
+            <h3 style="margin: 0; font-size: 17px;">
+                Result for {{ target }}:
+                <span class="{{ result }}">{{ result }}</span>
+            </h3>
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

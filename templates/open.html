@@ -1,0 +1,231 @@
+
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Page Header -->
+<div style="margin-bottom: 24px;">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    ">
+        <span style="font-size: 25px;">&#128196;</span>
+
+        <h2 style="
+            margin: 0;
+            font-size: 24px;
+            font-weight: 750;
+            letter-spacing: -0.7px;
+            overflow-wrap: anywhere;
+        ">
+            {{ paper.filename }}
+        </h2>
+    </div>
+
+    <p style="
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    ">
+        Examination paper details and security verification.
+    </p>
+
+</div>
+
+<!-- Paper Details -->
+<div class="card">
+
+    <!-- Status Section -->
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e2e8f0;
+        margin-bottom: 22px;
+    ">
+
+        <div>
+            <p style="
+                margin: 0 0 5px;
+                color: #64748b;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            ">
+                Security Verification
+            </p>
+
+            <span class="{{ status }}" style="
+                font-size: 15px;
+                font-weight: 750;
+            ">
+                {{ status }}
+            </span>
+        </div>
+
+        <span style="
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: {% if status in ['Verified', 'Secure'] %}#ecfdf5{% else %}#fef2f2{% endif %};
+            color: {% if status in ['Verified', 'Secure'] %}#059669{% else %}#dc2626{% endif %};
+            font-size: 11px;
+            font-weight: 700;
+        ">
+            {% if status in ['Verified', 'Secure'] %}
+                &#10003; CHECKS PASSED
+            {% else %}
+                &#9888; CHECK FAILED
+            {% endif %}
+        </span>
+
+    </div>
+
+    {% if text %}
+
+        <!-- Document Content -->
+        <div>
+
+            <div style="
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                margin-bottom: 14px;
+            ">
+
+                <span style="font-size: 18px;">
+                    &#128221;
+                </span>
+
+                <h3 style="
+                    margin: 0;
+                    font-size: 17px;
+                ">
+                    Examination Content
+                </h3>
+
+            </div>
+
+            <div style="
+                padding: 22px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                overflow-x: auto;
+            ">
+
+                <pre style="
+                    margin: 0;
+                    color: #334155;
+                    font-family: 'SFMono-Regular', Consolas, monospace;
+                    font-size: 13px;
+                    line-height: 1.8;
+                    white-space: pre-wrap;
+                    overflow-wrap: anywhere;
+                ">{{ text }}</pre>
+
+            </div>
+
+            <!-- Download Action -->
+            <div style="
+                display: flex;
+                justify-content: flex-end;
+                margin-top: 20px;
+            ">
+
+                <a
+                    href="/controller/download/{{ paper.id }}"
+                    style="
+                        display: inline-flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 8px;
+                        padding: 11px 18px;
+                        background: #2563eb;
+                        color: white;
+                        border-radius: 8px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        text-decoration: none;
+                    "
+                >
+                    &#8681; Download Paper
+                </a>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- Failed Verification State -->
+        <div style="
+            padding: 35px 20px;
+            text-align: center;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+        ">
+
+            <div style="
+                font-size: 38px;
+                margin-bottom: 12px;
+            ">
+                &#9888;
+            </div>
+
+            <h3 style="
+                margin: 0 0 8px;
+                color: #991b1b;
+                font-size: 17px;
+            ">
+                Paper Verification Failed
+            </h3>
+
+            <p style="
+                margin: 0;
+                color: #b91c1c;
+                font-size: 13px;
+                line-height: 1.7;
+            ">
+                This paper is not opened because it failed the checks.
+                Its contents have been restricted for security reasons.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+    <!-- Navigation -->
+    <div style="
+        margin-top: 25px;
+        padding-top: 18px;
+        border-top: 1px solid #e2e8f0;
+    ">
+
+        <a
+            href="/controller"
+            style="
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                color: #64748b;
+                font-size: 13px;
+                font-weight: 600;
+                text-decoration: none;
+            "
+        >
+            &larr; Back to Received Papers
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

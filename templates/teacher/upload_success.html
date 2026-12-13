@@ -1,0 +1,240 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .success-container {
+        max-width: 850px;
+        margin: 0 auto;
+    }
+
+    .success-panel {
+        background: #ffffff;
+        border: 1px solid #bbf7d0;
+        border-radius: 15px;
+        padding: 35px 25px;
+        text-align: center;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .success-icon {
+        width: 65px;
+        height: 65px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        background: #dcfce7;
+        color: #15803d;
+        border-radius: 50%;
+        font-size: 30px;
+    }
+
+    .success-panel h1 {
+        color: #0f172a;
+        font-size: 25px;
+        font-weight: 750;
+        margin-bottom: 12px;
+    }
+
+    .success-panel p {
+        max-width: 620px;
+        margin: 0 auto;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+    }
+
+    .receipt-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 25px;
+        margin-top: 22px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .receipt-heading {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 22px;
+    }
+
+    .receipt-heading-icon {
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 9px;
+        font-size: 17px;
+    }
+
+    .receipt-heading h5 {
+        color: #0f172a;
+        font-size: 16px;
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .receipt-item {
+        margin-bottom: 16px;
+    }
+
+    .receipt-item:last-of-type {
+        margin-bottom: 22px;
+    }
+
+    .receipt-label {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .receipt-value {
+        display: block;
+        padding: 12px 14px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        color: #334155;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        margin: 0;
+    }
+
+    .receipt-value code {
+        color: #1d4ed8;
+        font-size: 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .receipt-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 5px;
+    }
+
+    .receipt-actions .btn {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    @media (max-width: 576px) {
+        .success-panel {
+            padding: 27px 18px;
+        }
+
+        .success-panel h1 {
+            font-size: 21px;
+        }
+
+        .receipt-panel {
+            padding: 19px;
+        }
+
+        .receipt-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="success-container">
+
+    <!-- Success Message -->
+    <div class="success-panel">
+
+        <div class="success-icon">
+            <i class="bi bi-check2"></i>
+        </div>
+
+        <h1>
+            Question Paper Successfully Encrypted and Sent!
+        </h1>
+
+        <p>
+            {{ paper.title }} was encrypted using AES-256-GCM
+            and the AES key was wrapped for the controller.
+        </p>
+
+    </div>
+
+    <!-- Cryptographic Receipt -->
+    <div class="receipt-panel">
+
+        <div class="receipt-heading">
+            <div class="receipt-heading-icon">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
+            <h5>Cryptographic Receipt</h5>
+        </div>
+
+        <div class="receipt-item">
+            <span class="receipt-label">
+                SHA-256 Hash
+            </span>
+
+            <p class="receipt-value">
+                <code>{{ result.hash }}</code>
+            </p>
+        </div>
+
+        <div class="receipt-item">
+            <span class="receipt-label">
+                ElGamal Signature — r
+            </span>
+
+            <p class="receipt-value">
+                <code>{{ result.r }}</code>
+            </p>
+        </div>
+
+        <div class="receipt-item">
+            <span class="receipt-label">
+                ElGamal Signature — s
+            </span>
+
+            <p class="receipt-value">
+                <code>{{ result.s }}</code>
+            </p>
+        </div>
+
+        <div class="receipt-item">
+            <span class="receipt-label">
+                RSA-Wrapped AES Key
+            </span>
+
+            <p class="receipt-value">
+                <code class="text-break">{{ result.wrapped.blocks|join:", "|truncatechars:250 }}</code>
+            </p>
+        </div>
+
+        <div class="receipt-actions">
+            <a class="btn btn-primary"
+               href="{% url 'teacher_dashboard' %}">
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

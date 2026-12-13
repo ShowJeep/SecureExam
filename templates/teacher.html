@@ -1,0 +1,215 @@
+
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Page Header -->
+<div style="margin-bottom: 26px;">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    ">
+        <span style="font-size: 25px;">&#128228;</span>
+
+        <h2 style="
+            margin: 0;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -0.7px;
+        ">
+            Upload Question Paper
+        </h2>
+    </div>
+
+    <p style="
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    ">
+        Upload and securely deliver examination papers to a controller.
+    </p>
+
+</div>
+
+<!-- Upload Card -->
+<div style="
+    max-width: 620px;
+    margin: 0 auto;
+">
+
+    <div class="card" style="padding: 30px;">
+
+        <!-- Upload Icon -->
+        <div style="text-align: center; margin-bottom: 28px;">
+
+            <div style="
+                width: 64px;
+                height: 64px;
+                margin: 0 auto 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #eff6ff;
+                color: #2563eb;
+                border-radius: 18px;
+                font-size: 30px;
+            ">
+                &#128196;
+            </div>
+
+            <h3 style="
+                margin: 0 0 6px;
+                font-size: 19px;
+            ">
+                Submit Your Paper
+            </h3>
+
+            <p style="
+                margin: 0;
+                color: #64748b;
+                font-size: 13px;
+            ">
+                Select an examination file and choose its recipient.
+            </p>
+
+        </div>
+
+        <!-- Upload Form -->
+        <form method="post" enctype="multipart/form-data">
+
+            <!-- File Selection -->
+            <label for="paper">
+                Question Paper
+            </label>
+
+            <div style="
+                margin-top: 8px;
+                padding: 22px 16px;
+                background: #f8fafc;
+                border: 1px dashed #94a3b8;
+                border-radius: 10px;
+                text-align: center;
+            ">
+
+                <div style="
+                    font-size: 27px;
+                    margin-bottom: 8px;
+                ">
+                    &#128193;
+                </div>
+
+                <p style="
+                    margin: 0 0 12px;
+                    color: #334155;
+                    font-size: 13px;
+                    font-weight: 600;
+                ">
+                    Choose an examination file
+                </p>
+
+                <input
+                    id="paper"
+                    type="file"
+                    name="paper"
+                    required
+                    style="
+                        padding: 10px;
+                        background: white;
+                        border: 1px solid #e2e8f0;
+                        border-radius: 7px;
+                        font-size: 13px;
+                        cursor: pointer;
+                    "
+                >
+
+            </div>
+
+            <!-- Controller Selection -->
+            <label for="controller" style="margin-top: 24px;">
+                Send To
+            </label>
+
+            <select
+                id="controller"
+                name="controller"
+                style="margin-top: 8px;"
+            >
+                {% for c in controllers %}
+                    <option>{{ c }}</option>
+                {% endfor %}
+            </select>
+
+            <!-- Security Information -->
+            <div style="
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                margin-top: 24px;
+                padding: 15px;
+                background: #eff6ff;
+                border: 1px solid #bfdbfe;
+                border-radius: 9px;
+            ">
+
+                <span style="font-size: 19px;">
+                    &#128274;
+                </span>
+
+                <div>
+                    <strong style="
+                        display: block;
+                        color: #1e40af;
+                        font-size: 13px;
+                        margin-bottom: 4px;
+                    ">
+                        Secure Transmission
+                    </strong>
+
+                    <p style="
+                        margin: 0;
+                        color: #1e40af;
+                        font-size: 12px;
+                        line-height: 1.6;
+                    ">
+                        Your examination paper will be submitted through
+                        the SecureExam security workflow.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button
+                type="submit"
+                style="
+                    width: 100%;
+                    padding: 13px;
+                    margin-top: 24px;
+                    font-size: 14px;
+                "
+            >
+                &#128274; Upload Securely &rarr;
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div style="
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        ">
+            SecureExam &bull; Secure Examination System
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

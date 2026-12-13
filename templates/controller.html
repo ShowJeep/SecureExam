@@ -1,0 +1,213 @@
+
+{% extends "base.html" %}
+
+{% block body %}
+
+<!-- Page Header -->
+<div style="margin-bottom: 26px;">
+
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    ">
+        <span style="font-size: 25px;">&#128203;</span>
+
+        <h2 style="
+            margin: 0;
+            font-size: 25px;
+            font-weight: 750;
+            letter-spacing: -0.7px;
+        ">
+            Received Papers
+        </h2>
+    </div>
+
+    <p style="
+        margin: 0;
+        color: #64748b;
+        font-size: 14px;
+    ">
+        View examination papers received from teachers and check their security status.
+    </p>
+
+</div>
+
+<!-- Papers Card -->
+<div class="card">
+
+    <div style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    ">
+
+        <h3 style="margin: 0;">
+            Examination Papers
+        </h3>
+
+        <span style="
+            padding: 5px 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        ">
+            Received Papers
+        </span>
+
+    </div>
+
+    {% if rows %}
+
+    <div style="
+        width: 100%;
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+    ">
+
+        <table style="min-width: 550px;">
+
+            <thead>
+                <tr>
+                    <th>Paper</th>
+                    <th>From</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for r in rows %}
+
+                <tr>
+
+                    <!-- Paper Name -->
+                    <td>
+                        <div style="
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                        ">
+
+                            <div style="
+                                width: 34px;
+                                height: 34px;
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                background: #eff6ff;
+                                border-radius: 8px;
+                                font-size: 16px;
+                            ">
+                                &#128196;
+                            </div>
+
+                            <strong style="
+                                font-size: 13px;
+                                font-weight: 600;
+                            ">
+                                {{ r.filename }}
+                            </strong>
+
+                        </div>
+                    </td>
+
+                    <!-- Teacher -->
+                    <td style="
+                        color: #475569;
+                        font-size: 13px;
+                    ">
+                        {{ r.teacher }}
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        <span class="{{ r.status }}" style="
+                            display: inline-block;
+                            padding: 5px 10px;
+                            background: {% if r.status in ['Verified', 'Secure'] %}#ecfdf5{% else %}#fef2f2{% endif %};
+                            border-radius: 20px;
+                            font-size: 11px;
+                            font-weight: 700;
+                        ">
+                            {{ r.status }}
+                        </span>
+                    </td>
+
+                    <!-- Action -->
+                    <td style="text-align: right;">
+
+                        <a
+                            href="/controller/open/{{ r.id }}"
+                            style="
+                                display: inline-block;
+                                padding: 7px 14px;
+                                background: #eff6ff;
+                                color: #2563eb;
+                                border-radius: 7px;
+                                font-size: 12px;
+                                font-weight: 700;
+                                text-decoration: none;
+                                transition: background 0.2s;
+                            "
+                        >
+                            Open &rarr;
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div style="
+        padding: 45px 15px;
+        text-align: center;
+        border-top: 1px solid #e2e8f0;
+    ">
+
+        <div style="
+            font-size: 38px;
+            margin-bottom: 12px;
+        ">
+            &#128196;
+        </div>
+
+        <h3 style="
+            margin: 0 0 7px;
+            font-size: 17px;
+        ">
+            No Papers Yet
+        </h3>
+
+        <p style="
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        ">
+            Examination papers received from teachers will appear here.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

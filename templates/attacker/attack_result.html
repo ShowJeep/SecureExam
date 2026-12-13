@@ -1,0 +1,396 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .attack-wrapper {
+        max-width: 850px;
+        margin: 35px auto;
+    }
+
+    .attack-header {
+        margin-bottom: 24px;
+    }
+
+    .attack-header .eyebrow {
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        margin-bottom: 9px;
+    }
+
+    .attack-header h2 {
+        margin: 0;
+        font-size: 27px;
+        font-weight: 750;
+        letter-spacing: -0.8px;
+        color: #0f172a;
+    }
+
+    .attack-header p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 8px 0 0;
+    }
+
+    .attack-panel {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 28px;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .attack-alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 17px;
+        border-radius: 10px;
+        margin-bottom: 24px;
+    }
+
+    .attack-alert.success {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #065f46;
+    }
+
+    .attack-alert.danger {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+    }
+
+    .attack-alert-icon {
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .attack-alert strong {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .attack-alert p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .attack-section-title {
+        margin: 0 0 15px;
+        font-size: 16px;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .result-item {
+        min-width: 0;
+        padding: 15px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+    }
+
+    .result-item.full {
+        grid-column: 1 / -1;
+    }
+
+    .result-label {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .result-value {
+        display: block;
+        color: #1e293b;
+        font-family: 'SFMono-Regular', Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+        line-height: 1.7;
+    }
+
+    .execution-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .stat-box {
+        padding: 17px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: 9px;
+    }
+
+    .stat-box span {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        margin-bottom: 7px;
+    }
+
+    .stat-box strong {
+        color: #1d4ed8;
+        font-size: 20px;
+        font-weight: 750;
+    }
+
+    .plain-preview {
+        padding: 20px;
+        margin: 0;
+        background: #0f172a;
+        color: #a7f3d0;
+        border-radius: 10px;
+        border: 1px solid #1e293b;
+        font-family: 'SFMono-Regular', Consolas, monospace;
+        font-size: 13px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        overflow-x: auto;
+    }
+
+    .attack-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 16px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background 0.2s;
+    }
+
+    .back-link:hover {
+        background: #dbeafe;
+    }
+
+    @media (max-width: 600px) {
+        .attack-wrapper {
+            margin: 20px auto;
+        }
+
+        .attack-panel {
+            padding: 19px;
+        }
+
+        .attack-header h2 {
+            font-size: 22px;
+        }
+
+        .result-grid,
+        .execution-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="attack-wrapper">
+
+    <!-- Page Header -->
+    <div class="attack-header">
+
+        <div class="eyebrow">
+            CRYPTOGRAPHIC SECURITY ANALYSIS
+        </div>
+
+        <h2>RSA Attack Results</h2>
+
+        <p>
+            Weak RSA key factorization and cryptographic recovery report.
+        </p>
+
+    </div>
+
+    <div class="attack-panel">
+
+        <div class="eyebrow" style="margin-bottom: 16px;">
+            WEAK RSA FACTORIZATION
+        </div>
+
+        {% if result.success %}
+
+            <!-- Success Message -->
+            <div class="attack-alert success">
+
+                <span class="attack-alert-icon">&#10003;</span>
+
+                <div>
+                    <strong>
+                        RSA Broken — Weak Key Successfully Factored!
+                    </strong>
+
+                    <p>
+                        The RSA modulus was successfully factored and
+                        the associated cryptographic information was recovered.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Recovered RSA Parameters -->
+            <h3 class="attack-section-title">
+                Recovered RSA Parameters
+            </h3>
+
+            <div class="result-grid">
+
+                <div class="result-item">
+                    <span class="result-label">Prime Factor (p)</span>
+                    <span class="result-value">{{ result.p }}</span>
+                </div>
+
+                <div class="result-item">
+                    <span class="result-label">Prime Factor (q)</span>
+                    <span class="result-value">{{ result.q }}</span>
+                </div>
+
+                <div class="result-item full">
+                    <span class="result-label">Euler's Totient φ(n)</span>
+                    <span class="result-value">{{ result.phi }}</span>
+                </div>
+
+                <div class="result-item full">
+                    <span class="result-label">Recovered Private Exponent (d)</span>
+                    <span class="result-value">{{ result.d }}</span>
+                </div>
+
+                <div class="result-item full">
+                    <span class="result-label">Recovered AES Key</span>
+                    <span class="result-value">{{ result.aes_key }}</span>
+                </div>
+
+            </div>
+
+            <!-- Execution Statistics -->
+            <h3 class="attack-section-title">
+                Attack Performance
+            </h3>
+
+            <div class="execution-stats">
+
+                <div class="stat-box">
+                    <span>Execution Time</span>
+                    <strong>{{ result.elapsed|floatformat:4 }} sec</strong>
+                </div>
+
+                <div class="stat-box">
+                    <span>Trial Divisions</span>
+                    <strong>{{ result.divisions }}</strong>
+                </div>
+
+            </div>
+
+            <!-- Recovered Plaintext -->
+            <h3 class="attack-section-title">
+                Recovered Plaintext Preview
+            </h3>
+
+            <pre class="plain-preview">{{ result.plaintext }}</pre>
+
+        {% else %}
+
+            <!-- Failure Message -->
+            <div class="attack-alert danger">
+
+                <span class="attack-alert-icon">&#9888;</span>
+
+                <div>
+                    <strong>RSA Factorization Failed</strong>
+
+                    <p>
+                        Attack did not factor this modulus within the bounded run.
+                        The cryptographic key could not be recovered.
+                    </p>
+                </div>
+
+            </div>
+
+            <div style="
+                padding: 20px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 9px;
+            ">
+
+                <h3 style="
+                    margin: 0 0 7px;
+                    font-size: 14px;
+                ">
+                    Attack Incomplete
+                </h3>
+
+                <p style="
+                    margin: 0;
+                    color: #64748b;
+                    font-size: 13px;
+                    line-height: 1.7;
+                ">
+                    The factorization process ended without recovering
+                    the RSA private key. No decrypted plaintext is available.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <!-- Navigation -->
+        <div class="attack-actions">
+
+            <span style="
+                color: #94a3b8;
+                font-size: 12px;
+            ">
+                SecureExam &bull; Attack Analysis
+            </span>
+
+            <a
+                href="{% url 'attacker_dashboard' %}"
+                class="back-link"
+            >
+                &larr; Back to Workspace
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

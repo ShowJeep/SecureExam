@@ -1,0 +1,241 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .upload-header {
+        margin-bottom: 25px;
+    }
+
+    .upload-eyebrow {
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.2px;
+        margin-bottom: 9px;
+    }
+
+    .upload-header h1 {
+        color: #0f172a;
+        font-size: 27px;
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .upload-description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    .upload-panel {
+        max-width: 760px;
+        padding: 28px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .security-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 15px;
+        margin-bottom: 25px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 9px;
+    }
+
+    .security-notice i {
+        color: #2563eb;
+        font-size: 19px;
+        margin-top: 1px;
+    }
+
+    .security-notice strong {
+        display: block;
+        color: #1e40af;
+        font-size: 13px;
+        margin-bottom: 4px;
+    }
+
+    .security-notice p {
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .upload-panel .form-label {
+        display: block;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .upload-panel input:not([type="checkbox"]):not([type="radio"]),
+    .upload-panel select,
+    .upload-panel textarea {
+        width: 100%;
+        padding: 10px 12px;
+        color: #334155;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 13px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .upload-panel input:focus,
+    .upload-panel select:focus,
+    .upload-panel textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .upload-panel input[type="file"] {
+        padding: 9px;
+        background: #f8fafc;
+    }
+
+    .upload-panel input[type="checkbox"],
+    .upload-panel input[type="radio"] {
+        margin-right: 6px;
+    }
+
+    .upload-panel .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 12px;
+    }
+
+    .upload-progress {
+        margin: 20px 0;
+    }
+
+    .upload-progress .progress {
+        height: 9px;
+        border-radius: 20px;
+        background: #e2e8f0;
+        overflow: hidden;
+    }
+
+    .upload-progress .progress-bar {
+        border-radius: 20px;
+        background: #2563eb;
+        font-size: 10px;
+    }
+
+    .upload-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    @media (max-width: 576px) {
+        .upload-header h1 {
+            font-size: 23px;
+        }
+
+        .upload-panel {
+            padding: 19px;
+        }
+
+        .upload-submit {
+            width: 100%;
+        }
+    }
+</style>
+
+<!-- Page Header -->
+<div class="upload-header">
+    <div class="upload-eyebrow">
+        SECURE TRANSMISSION
+    </div>
+
+    <h1>Send Examination Paper</h1>
+
+    <p class="upload-description">
+        Your file is encrypted in memory before ciphertext is stored.
+    </p>
+</div>
+
+<!-- Upload Form -->
+<div class="upload-panel">
+
+    <div class="security-notice">
+        <i class="bi bi-shield-lock"></i>
+
+        <div>
+            <strong>Secure File Transmission</strong>
+
+            <p>
+                Your examination paper is protected through
+                encryption before it is stored and transmitted
+                to the assigned controller.
+            </p>
+        </div>
+    </div>
+
+    <form method="post"
+          enctype="multipart/form-data"
+          data-progress-form>
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% for e in field.errors %}
+            <div class="text-danger small">
+                {{ e }}
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+        <!-- Encryption Progress -->
+        <div class="upload-progress progress mb-3 d-none"
+             id="uploadProgress">
+
+            <div class="progress-bar progress-bar-striped progress-bar-animated"
+                 style="width:100%">
+                Encrypting & sending…
+            </div>
+
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+                class="btn btn-primary upload-submit">
+
+            <i class="bi bi-lock"></i>
+            Encrypt & Send
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

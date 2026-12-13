@@ -1,0 +1,149 @@
+
+{% extends "base.html" %}
+
+{% block body %}
+
+<div style="
+    max-width: 480px;
+    margin: 40px auto;
+">
+
+    <div class="card" style="padding: 34px;">
+
+        <!-- Header -->
+        <div style="text-align: center; margin-bottom: 28px;">
+
+            <div style="
+                width: 52px;
+                height: 52px;
+                margin: 0 auto 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #eff6ff;
+                color: #2563eb;
+                border-radius: 14px;
+                font-size: 24px;
+            ">
+                &#128100;
+            </div>
+
+            <h2 style="
+                margin: 0;
+                font-size: 25px;
+                font-weight: 750;
+                letter-spacing: -0.7px;
+            ">
+                Create Account
+            </h2>
+
+            <p style="
+                margin: 8px 0 0;
+                color: #64748b;
+                font-size: 14px;
+            ">
+                Register to get started with SecureExam.
+            </p>
+
+        </div>
+
+        <!-- Registration Form -->
+        <form method="post">
+
+            <label for="name">Full Name</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Enter your full name"
+                autocomplete="name"
+                required
+            >
+
+            <label for="role">Account Role</label>
+            <select id="role" name="role">
+                {% for r in roles %}
+                    <option>{{ r }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+            >
+
+            <button
+                type="submit"
+                style="
+                    width: 100%;
+                    margin-top: 24px;
+                    padding: 13px;
+                    font-size: 15px;
+                "
+            >
+                Create Account &rarr;
+            </button>
+
+        </form>
+
+        <!-- Security Notice -->
+        <div style="
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 24px;
+            padding: 14px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 9px;
+        ">
+
+            <span style="font-size: 18px;">
+                &#9888;
+            </span>
+
+            <div>
+                <strong style="
+                    display: block;
+                    color: #92400e;
+                    font-size: 13px;
+                    margin-bottom: 4px;
+                ">
+                    Security Notice
+                </strong>
+
+                <p style="
+                    margin: 0;
+                    color: #92400e;
+                    font-size: 12px;
+                    line-height: 1.6;
+                ">
+                    Test Controller gets a deliberately weak 48-bit RSA key,
+                    only for the Attacker demo.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div style="
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        ">
+            SecureExam &bull; Secure Examination System
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

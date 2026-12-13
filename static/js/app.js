@@ -1,0 +1,1 @@
+document.addEventListener('submit', function(e){const f=e.target;if(f.matches('[data-progress-form]')){const p=document.getElementById('uploadProgress');if(p)p.classList.remove('d-none');const b=f.querySelector('button[type=submit],button:not([type])');if(b){b.disabled=true;b.textContent='Encrypting & sending…';}}});

@@ -1,0 +1,165 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .decrypt-panel {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 32px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .decrypt-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 13px;
+        font-size: 24px;
+        margin-bottom: 22px;
+    }
+
+    .decrypt-eyebrow {
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.2px;
+        margin-bottom: 9px;
+    }
+
+    .decrypt-title {
+        color: #0f172a;
+        font-size: 25px;
+        font-weight: 750;
+        margin-bottom: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .decrypt-description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .security-info {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 17px;
+        margin-bottom: 24px;
+    }
+
+    .security-info h6 {
+        color: #334155;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .security-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #475569;
+        font-size: 12px;
+        margin-top: 9px;
+    }
+
+    .security-item i {
+        color: #2563eb;
+        font-size: 15px;
+    }
+
+    .decrypt-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 11px 19px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    @media (max-width: 576px) {
+        .decrypt-panel {
+            padding: 22px;
+        }
+
+        .decrypt-title {
+            font-size: 21px;
+        }
+
+        .decrypt-button {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="decrypt-panel">
+
+    <div class="decrypt-icon">
+        <i class="bi bi-shield-lock"></i>
+    </div>
+
+    <div class="decrypt-eyebrow">
+        AUTHENTICATED DECRYPTION
+    </div>
+
+    <h2 class="decrypt-title">
+        {{ paper.title }}
+    </h2>
+
+    <p class="decrypt-description">
+        Run the complete cryptographic verification process on the server
+        to confirm the authenticity and integrity of this examination paper.
+    </p>
+
+    <div class="security-info">
+        <h6>
+            <i class="bi bi-shield-check me-2"></i>
+            Verification Process
+        </h6>
+
+        <div class="security-item">
+            <i class="bi bi-key"></i>
+            RSA-CRT Decryption
+        </div>
+
+        <div class="security-item">
+            <i class="bi bi-lock"></i>
+            AES-GCM Authenticated Decryption
+        </div>
+
+        <div class="security-item">
+            <i class="bi bi-fingerprint"></i>
+            SHA-256 Integrity Verification
+        </div>
+
+        <div class="security-item">
+            <i class="bi bi-patch-check"></i>
+            ElGamal Digital Signature Verification
+        </div>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-primary decrypt-button">
+            <i class="bi bi-shield-check"></i>
+            Decrypt & Verify Paper
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,418 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .teacher-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 28px;
+    }
+
+    .teacher-eyebrow {
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 1.2px;
+        margin-bottom: 8px;
+    }
+
+    .teacher-header h1 {
+        color: #0f172a;
+        font-size: 27px;
+        font-weight: 750;
+        margin-bottom: 7px;
+        overflow-wrap: anywhere;
+    }
+
+    .teacher-header p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .upload-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 17px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .stats-grid {
+        margin-bottom: 24px;
+    }
+
+    .teacher-stat {
+        height: 100%;
+        padding: 21px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .stat-label {
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .stat-value {
+        color: #0f172a;
+        font-size: 25px;
+        font-weight: 750;
+        margin-bottom: 5px;
+    }
+
+    .stat-description {
+        color: #94a3b8;
+        font-size: 11px;
+        margin: 0;
+    }
+
+    .stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 9px;
+        font-size: 17px;
+        margin-bottom: 15px;
+    }
+
+    .teacher-panel {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 13px;
+        padding: 22px;
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .panel-heading {
+        color: #0f172a;
+        font-size: 15px;
+        font-weight: 750;
+        margin-bottom: 18px;
+    }
+
+    .teacher-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+
+    .teacher-table th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        padding: 13px 15px;
+        border-bottom: 1px solid #e2e8f0;
+        white-space: nowrap;
+    }
+
+    .teacher-table td {
+        color: #475569;
+        font-size: 13px;
+        padding: 15px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .teacher-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .teacher-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .table-paper-title {
+        color: #0f172a;
+        font-weight: 650;
+    }
+
+    .table-date {
+        color: #64748b;
+        white-space: nowrap;
+    }
+
+    .paper-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 20px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+    .empty-papers {
+        text-align: center;
+        color: #94a3b8 !important;
+        padding: 30px 15px !important;
+    }
+
+    .key-panel {
+        margin-top: 20px;
+    }
+
+    .key-section {
+        margin-top: 16px;
+    }
+
+    .key-section:first-of-type {
+        margin-top: 0;
+    }
+
+    .key-section-title {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 750;
+        margin-bottom: 9px;
+    }
+
+    .key-data {
+        padding: 13px 15px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        color: #475569;
+        font-size: 12px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .key-data strong {
+        color: #0f172a;
+    }
+
+    @media (max-width: 768px) {
+        .teacher-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .teacher-header h1 {
+            font-size: 23px;
+        }
+
+        .upload-button {
+            width: 100%;
+        }
+
+        .teacher-panel {
+            padding: 17px;
+            overflow-x: auto;
+        }
+
+        .teacher-table {
+            min-width: 620px;
+        }
+    }
+</style>
+
+<!-- Dashboard Header -->
+<div class="teacher-header">
+    <div>
+        <div class="teacher-eyebrow">TEACHER WORKSPACE</div>
+
+        <h1>
+            Good day, {{ request.user.profile.full_name }}
+        </h1>
+
+        <p>
+            Protect and transmit examination papers securely.
+        </p>
+    </div>
+
+    <a class="btn btn-primary upload-button"
+       href="{% url 'upload_paper' %}">
+        <i class="bi bi-cloud-arrow-up"></i>
+        Upload Paper
+    </a>
+</div>
+
+<!-- Statistics -->
+<div class="row g-3 stats-grid">
+
+    <div class="col-md-4">
+        <div class="teacher-stat">
+            <div class="stat-icon">
+                <i class="bi bi-key"></i>
+            </div>
+
+            <div class="stat-label">RSA Modulus Size</div>
+
+            <h3 class="stat-value">
+                {{ keys.key_size }} bits
+            </h3>
+
+            <p class="stat-description">
+                Key type: {{ keys.key_type }}
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="teacher-stat">
+            <div class="stat-icon">
+                <i class="bi bi-patch-check"></i>
+            </div>
+
+            <div class="stat-label">ElGamal Signature</div>
+
+            <h3 class="stat-value">Enabled</h3>
+
+            <p class="stat-description">
+                SHA-256 signed digest
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="teacher-stat">
+            <div class="stat-icon">
+                <i class="bi bi-file-earmark-lock"></i>
+            </div>
+
+            <div class="stat-label">Sent Papers</div>
+
+            <h3 class="stat-value">
+                {{ sent|length }}
+            </h3>
+
+            <p class="stat-description">
+                Encrypted at rest
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Previously Sent Papers -->
+<div class="teacher-panel">
+
+    <h5 class="panel-heading">
+        <i class="bi bi-send me-2"></i>
+        Previously Sent Papers
+    </h5>
+
+    <table class="teacher-table">
+        <thead>
+            <tr>
+                <th>Paper</th>
+                <th>Controller</th>
+                <th>Date Sent</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in sent %}
+
+            <tr>
+                <td>
+                    <span class="table-paper-title">
+                        {{ p.title }}
+                    </span>
+                </td>
+
+                <td>
+                    {{ p.controller.profile.full_name }}
+                </td>
+
+                <td>
+                    <span class="table-date">
+                        {{ p.created_at|date:"M d, Y H:i" }}
+                    </span>
+                </td>
+
+                <td>
+                    <span class="paper-status">
+                        {{ p.get_status_display }}
+                    </span>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4" class="empty-papers">
+                    <i class="bi bi-inbox fs-4 d-block mb-2"></i>
+                    No papers sent yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Public Key Information -->
+<div class="teacher-panel key-panel">
+
+    <h5 class="panel-heading">
+        <i class="bi bi-shield-lock me-2"></i>
+        Public Key Information
+    </h5>
+
+    <div class="key-section">
+        <div class="key-section-title">
+            RSA Public Key
+        </div>
+
+        <p class="key-data">
+            <strong>Modulus (n):</strong>
+            {{ keys.public_n|truncatechars:180 }}
+            <br>
+
+            <strong>Exponent (e):</strong>
+            {{ keys.public_e }}
+        </p>
+    </div>
+
+    {% if eg %}
+
+    <div class="key-section">
+        <div class="key-section-title">
+            ElGamal Public Key
+        </div>
+
+        <p class="key-data">
+            <strong>Prime (p):</strong>
+            {{ eg.public_p|truncatechars:120 }}
+            <br>
+
+            <strong>Generator (g):</strong>
+            {{ eg.public_g }}
+            <br>
+
+            <strong>Public Value (y):</strong>
+            {{ eg.public_y|truncatechars:120 }}
+        </p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
